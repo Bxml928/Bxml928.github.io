@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Linux(2) | Bxml928的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一.目录切换相关命令(cd,pwd)   1.Linux打开时默认在HOME   2.格式:cd[Linux路径]      2.1不写参数默认回到HOME      2.2写参数时,参数为要切换的目录        例:cd &#x2F;为切换到根目录        由[      ]到[      &#x2F;]表示切换成功   3.pwd:      3.1pwd(无参数,无选项,直接输入即">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux(2)">
+<meta property="og:url" content="https://bxml928.github.io/2026/12/24/study3/index.html">
+<meta property="og:site_name" content="Bxml928的博客">
+<meta property="og:description" content="一.目录切换相关命令(cd,pwd)   1.Linux打开时默认在HOME   2.格式:cd[Linux路径]      2.1不写参数默认回到HOME      2.2写参数时,参数为要切换的目录        例:cd &#x2F;为切换到根目录        由[      ]到[      &#x2F;]表示切换成功   3.pwd:      3.1pwd(无参数,无选项,直接输入即">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-24T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T13:50:50.656Z">
+<meta property="article:author" content="Bxml928">
+<meta property="article:tag" content="Linux初步">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Bxml928的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Bxml928的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">记录网安知识的学习</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://Bxml928.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-study3" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/24/study3/" class="article-date">
+  <time class="dt-published" datetime="2026-12-24T16:00:00.000Z" itemprop="datePublished">2026-12-25</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      Linux(2)
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>一.目录切换相关命令(cd,pwd)<br>   1.Linux打开时默认在HOME<br>   2.格式:cd[Linux路径]<br>      2.1不写参数默认回到HOME<br>      2.2写参数时,参数为要切换的目录<br>        例:cd &#x2F;为切换到根目录<br>        由[      <del>]到[      &#x2F;]表示切换成功<br>   3.pwd:<br>      3.1pwd(无参数,无选项,直接输入即可):打印当前工作目录<br>二.相对路径,绝对路径和特殊路径符<br>   1.相对路径:直接写目标目录<br>   2.绝对路径:以根目录开始逐级写目录名称<br>   3.特殊路径符:<br>      3.1”.”:表示当前目录<br>      3.2”..”:表示上一级目录<br>      3.3”</del>“:表示HOME目录<br>      注:要注意&#x2F;的分隔 例:cd ..&#x2F;..(上一级的上一级)<br>三.mkdir<br>   1.格式:mkdir[-p]Linux(需要修改权限)<br>      1.1参数必填,指要创建文件夹的路径(相对路径,绝对路径均可)<br>      1.2-p:自动创建不存在的父目录<br>四.文件操作命令(touch,cat,more,cp,mv,rm)<br>   1.touch<br>      1.1格式:touch Linux路径<br>      1.2作用:创建文件<br>   2.cat<br>      2.1格式:cat Linux路径<br>      2.2作用:查看文件内容(不能翻页)<br>   3.more<br>      3.1格式:more Linux路径<br>      3.2作用:查看文件内容(能翻页,” “(空格)为翻页,q为退出)<br>   4.cp<br>      4.1格式:cp[-r]参数1 参数2<br>      4.2-r作用:用于文件夹的复制,表示递归<br>         参数1:Linux路径,表示被复制的文件或文件夹<br>         参数2:Linux路径,表示要复制去的地方<br>   5.mv<br>      5.1格式:mv 参数1 参数2<br>      5.2参数1:Linux路径,被移动文件<br>         参数2:Linux路径,被移动去的地方<br>         注:如果如果被移动去的地方不存在则会将被移动目标改名为所写被移动去地方的名称<br>   6.rm(危险指令)<br>      6.1格式:rm [-r -f]参数1 参数2 (可以支持无线限个参数,参数之间空格隔开)<br>      6.2参数:被删除的文件或文件夹路径<br>        -r:用于删除文件夹<br>        -f:强制删除(不会弹出确认信息,一般情况用不上)<br>        注:只有管理员用户在删除文件或文件夹时会弹出确认信息<br>      6.3通配符:<br>        表示:”<em>“,含义:匹配任意内容<br>        例:test</em> 表示任何以text开头的内容<br>           *test 表示任何以text结尾的内容<br>           <em>text</em> 表示任意包含text的内容<br>      6.4 rm -rf&#x2F;和rm -rf&#x2F;*等同于执行格式化<br>五.查找命令<br>   1.which:<br>      1.1格式:which 要查找的命令<br>      1.2作用:查看命令文件的存放位置<br>   2.find(按文件名查找):<br>      2.1格式:find 起始路径 路-name “被查找的文件名”<br>      2.2起始路径:从哪开始搜索<br>      2.3-name:表示以查找文件名形式运行find指令<br>   3.find(按文件大小查找)<br>      3.1格式:find 起始路径 -size (+ or -) n[k or M or G]<br>      3.2+:表示大于<br>         -:表示小于<br>         n:表示大小数字<br>         kMG:表示大小单位,k(kb),M表示MB,G表示GB<br>         例:find &#x2F; -size -10k表示查找根目录中小于10kb的文件<br>六.grep,wc和管道符<br>   1.grep<br>      1.1格式:grep [-n] 关键字 文件路径<br>      1.2作用:从文件中通过关键字过滤文件行<br>         -n:表示在结果中显示匹配的行的行号<br>         关键字:表示过滤的关键字,空格或其他特殊符号用””包围<br>         文件路径:要过滤内容的文件路径<br>   2.wc<br>      2.1格式:wc [-c -m -l -w] 文件路径(可作为内容输入端口)<br>      2.2作用:统计文件的行数,单词数量等<br>         -c:统计bytes数量<br>         -m:统计字符数量<br>         -l:统计行数<br>         -w:统计单词数量<br>   3.管道符<br>      3.1格式:|<br>      3.2作用:将左边命令的结果作为右边命令的输入<br>      例:grep 666 text.txt等效于cat text.txt | grep 666<br>七.echo,tail和重定向符<br>   4.echo<br>      4.1格式:echo 输出内容<br>      4.2作用:在命令行中输出指定内容(内容复杂时用””包围输出内容)<br>      例:echo Hello Linux或echo “Hello Linux”<br>   5.反引号(<code>)    作用:反引号中的内容会被当做指令执行    例:如果echo pwd则只会输出pwd       如果echo </code>pwd&#96;则输出运行pwd命令后的内容<br>   6.tail<br>      6.1格式:tail [-f -num(具体的数字)] Linux路径<br>      6.2作用:查看文件尾部内容,跟踪文件的更新更改<br>         -f:表示持续跟踪<br>         -num:查看尾部多少行,不填默认10行<br>   7.重定向符<br>      7.1&gt;:将左侧指令结果覆盖写入右侧指定文件中<br>      7.2&gt;&gt;:将左侧命令结果追加写入右侧文件中</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://bxml928.github.io/2026/12/24/study3/" data-id="cuidPjFwwITVGentRAvQM9SF0" data-title="Linux(2)" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Linux%E5%88%9D%E6%AD%A5/" rel="tag">Linux初步</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/25/hello-world/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          Hello World
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/22/study2/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">Linux(2)</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E5%88%9D%E6%AD%A5/" rel="tag">Linux初步</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E5%92%8CLinux%E5%88%9D%E6%AD%A5/" rel="tag">计算机网络基础和Linux初步</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/Linux%E5%88%9D%E6%AD%A5/" style="font-size: 20px;">Linux初步</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E5%92%8CLinux%E5%88%9D%E6%AD%A5/" style="font-size: 10px;">计算机网络基础和Linux初步</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/25/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/study3/">Linux(2)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/22/study2/">Linux(2)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/21/study1/">Linux与计算机基础(1)</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Bxml928<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
