@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Linux(2) | Bxml928的博客</title><meta name="author" content="Bxml928"><meta name="copyright" content="Bxml928"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一.目录切换相关命令(cd,pwd)   1.Linux打开时默认在HOME   2.格式:cd[Linux路径]      2.1不写参数默认回到HOME      2.2写参数时,参数为要切换的目录        例:cd &#x2F;为切换到根目录        由[      ]到[      &#x2F;]表示切换成功   3.pwd:      3.1pwd(无参数,无选项,直接输入即">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux(2)">
+<meta property="og:url" content="https://bxml928.github.io/2026/12/24/study3/index.html">
+<meta property="og:site_name" content="Bxml928的博客">
+<meta property="og:description" content="一.目录切换相关命令(cd,pwd)   1.Linux打开时默认在HOME   2.格式:cd[Linux路径]      2.1不写参数默认回到HOME      2.2写参数时,参数为要切换的目录        例:cd &#x2F;为切换到根目录        由[      ]到[      &#x2F;]表示切换成功   3.pwd:      3.1pwd(无参数,无选项,直接输入即">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://bxml928.github.io/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-12-24T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T11:20:17.494Z">
+<meta property="article:author" content="Bxml928">
+<meta property="article:tag" content="Linux初步">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://bxml928.github.io/img/butterfly-icon.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Linux(2)",
+  "url": "https://bxml928.github.io/2026/12/24/study3/",
+  "image": "https://bxml928.github.io/img/butterfly-icon.png",
+  "datePublished": "2026-12-24T16:00:00.000Z",
+  "dateModified": "2026-12-30T11:20:17.494Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Bxml928",
+      "url": "https://Bxml928.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://bxml928.github.io/2026/12/24/study3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Linux(2)',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Bxml928的博客" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">4</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Bxml928的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">Linux(2)</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Linux(2)</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T16:00:00.000Z" title="发表于 2026-12-25 00:00:00">2026-12-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-30T11:20:17.494Z" title="更新于 2026-12-30 19:20:17">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>一.目录切换相关命令(cd,pwd)<br>   1.Linux打开时默认在HOME<br>   2.格式:cd[Linux路径]<br>      2.1不写参数默认回到HOME<br>      2.2写参数时,参数为要切换的目录<br>        例:cd &#x2F;为切换到根目录<br>        由[      <del>]到[      &#x2F;]表示切换成功<br>   3.pwd:<br>      3.1pwd(无参数,无选项,直接输入即可):打印当前工作目录<br>二.相对路径,绝对路径和特殊路径符<br>   1.相对路径:直接写目标目录<br>   2.绝对路径:以根目录开始逐级写目录名称<br>   3.特殊路径符:<br>      3.1”.”:表示当前目录<br>      3.2”..”:表示上一级目录<br>      3.3”</del>“:表示HOME目录<br>      注:要注意&#x2F;的分隔 例:cd ..&#x2F;..(上一级的上一级)<br>三.mkdir<br>   1.格式:mkdir[-p]Linux(需要修改权限)<br>      1.1参数必填,指要创建文件夹的路径(相对路径,绝对路径均可)<br>      1.2-p:自动创建不存在的父目录<br>四.文件操作命令(touch,cat,more,cp,mv,rm)<br>   1.touch<br>      1.1格式:touch Linux路径<br>      1.2作用:创建文件<br>   2.cat<br>      2.1格式:cat Linux路径<br>      2.2作用:查看文件内容(不能翻页)<br>   3.more<br>      3.1格式:more Linux路径<br>      3.2作用:查看文件内容(能翻页,” “(空格)为翻页,q为退出)<br>   4.cp<br>      4.1格式:cp[-r]参数1 参数2<br>      4.2-r作用:用于文件夹的复制,表示递归<br>         参数1:Linux路径,表示被复制的文件或文件夹<br>         参数2:Linux路径,表示要复制去的地方<br>   5.mv<br>      5.1格式:mv 参数1 参数2<br>      5.2参数1:Linux路径,被移动文件<br>         参数2:Linux路径,被移动去的地方<br>         注:如果如果被移动去的地方不存在则会将被移动目标改名为所写被移动去地方的名称<br>   6.rm(危险指令)<br>      6.1格式:rm [-r -f]参数1 参数2 (可以支持无线限个参数,参数之间空格隔开)<br>      6.2参数:被删除的文件或文件夹路径<br>        -r:用于删除文件夹<br>        -f:强制删除(不会弹出确认信息,一般情况用不上)<br>        注:只有管理员用户在删除文件或文件夹时会弹出确认信息<br>      6.3通配符:<br>        表示:”<em>“,含义:匹配任意内容<br>        例:test</em> 表示任何以text开头的内容<br>           *test 表示任何以text结尾的内容<br>           <em>text</em> 表示任意包含text的内容<br>      6.4 rm -rf&#x2F;和rm -rf&#x2F;*等同于执行格式化<br>五.查找命令<br>   1.which:<br>      1.1格式:which 要查找的命令<br>      1.2作用:查看命令文件的存放位置<br>   2.find(按文件名查找):<br>      2.1格式:find 起始路径 路-name “被查找的文件名”<br>      2.2起始路径:从哪开始搜索<br>      2.3-name:表示以查找文件名形式运行find指令<br>   3.find(按文件大小查找)<br>      3.1格式:find 起始路径 -size (+ or -) n[k or M or G]<br>      3.2+:表示大于<br>         -:表示小于<br>         n:表示大小数字<br>         kMG:表示大小单位,k(kb),M表示MB,G表示GB<br>         例:find &#x2F; -size -10k表示查找根目录中小于10kb的文件<br>六.grep,wc和管道符<br>   1.grep<br>      1.1格式:grep [-n] 关键字 文件路径<br>      1.2作用:从文件中通过关键字过滤文件行<br>         -n:表示在结果中显示匹配的行的行号<br>         关键字:表示过滤的关键字,空格或其他特殊符号用””包围<br>         文件路径:要过滤内容的文件路径<br>   2.wc<br>      2.1格式:wc [-c -m -l -w] 文件路径(可作为内容输入端口)<br>      2.2作用:统计文件的行数,单词数量等<br>         -c:统计bytes数量<br>         -m:统计字符数量<br>         -l:统计行数<br>         -w:统计单词数量<br>   3.管道符<br>      3.1格式:|<br>      3.2作用:将左边命令的结果作为右边命令的输入<br>      例:grep 666 text.txt等效于cat text.txt | grep 666<br>七.echo,tail和重定向符<br>   4.echo<br>      4.1格式:echo 输出内容<br>      4.2作用:在命令行中输出指定内容(内容复杂时用””包围输出内容)<br>      例:echo Hello Linux或echo “Hello Linux”<br>   5.反引号(<code>)    作用:反引号中的内容会被当做指令执行    例:如果echo pwd则只会输出pwd       如果echo </code>pwd&#96;则输出运行pwd命令后的内容<br>   6.tail<br>      6.1格式:tail [-f -num(具体的数字)] Linux路径<br>      6.2作用:查看文件尾部内容,跟踪文件的更新更改<br>         -f:表示持续跟踪<br>         -num:查看尾部多少行,不填默认10行<br>   7.重定向符<br>      7.1&gt;:将左侧指令结果覆盖写入右侧指定文件中<br>      7.2&gt;&gt;:将左侧命令结果追加写入右侧文件中</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://Bxml928.github.io">Bxml928</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://bxml928.github.io/2026/12/24/study3/">https://bxml928.github.io/2026/12/24/study3/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://Bxml928.github.io" target="_blank">Bxml928的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Linux%E5%88%9D%E6%AD%A5/">Linux初步</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/30/hello-world/" title="Hello World"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Hello World</div></div><div class="info-2"><div class="info-item-1">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub. Quick StartCreate a new post1$ hexo new &quot;My New Post&quot;  More info: Writing Run server1$ hexo server  More info: Server Generate static files1$ hexo generate  More info: Generating Deploy to remote sites1$ hexo deploy  More info: Deployment </div></div></div></a><a class="pagination-related" href="/2026/12/22/study2/" title="Linux(2)"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Linux(2)</div></div><div class="info-2"><div class="info-item-1">一.Linux系统的安装(默认Windows系统)    1.访问https://www.centos.org/download/,找到x86_64 ISOs的最新版本安装即可(所有Linux系统的指令效果都是一样的)    2.打开VMware,在下载中找到CentOS文件添加即可,之后均可采用默认配置和默认存放地(可以根据自己需要进行修改)二.操作方式    1.图形化:通过操控图形的方式操控计算机(获得图形化的反馈)    2.命令行:通过指令的方式操控计算机(获得字符化的反馈,Linux常用)三.操作优化    1.FinalShell直接连接Linux以跳过我们的虚拟机从而达到方便使用的目的    2.FinalShell直接在应用商店下载安装即可    3.FinalShell与Linux(WM)的连接:由于各个版本不同,建议自己查资料或者用AI四.虚拟机快照    1.目的:防止Linux损坏(类似于初始化)    2.操作方式:建议关机(时间更快),进入虚拟机找到左上角你的Linux文件,右键,找到快照,点击添加快照然后命名即可五.Linux目录结构    1.L...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/22/study2/" title="Linux(2)"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-23</div><div class="info-item-2">Linux(2)</div></div><div class="info-2"><div class="info-item-1">一.Linux系统的安装(默认Windows系统)    1.访问https://www.centos.org/download/,找到x86_64 ISOs的最新版本安装即可(所有Linux系统的指令效果都是一样的)    2.打开VMware,在下载中找到CentOS文件添加即可,之后均可采用默认配置和默认存放地(可以根据自己需要进行修改)二.操作方式    1.图形化:通过操控图形的方式操控计算机(获得图形化的反馈)    2.命令行:通过指令的方式操控计算机(获得字符化的反馈,Linux常用)三.操作优化    1.FinalShell直接连接Linux以跳过我们的虚拟机从而达到方便使用的目的    2.FinalShell直接在应用商店下载安装即可    3.FinalShell与Linux(WM)的连接:由于各个版本不同,建议自己查资料或者用AI四.虚拟机快照    1.目的:防止Linux损坏(类似于初始化)    2.操作方式:建议关机(时间更快),进入虚拟机找到左上角你的Linux文件,右键,找到快照,点击添加快照然后命名即可五.Linux目录结构    1.L...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Bxml928</div><div class="author-info-description">网络安全学习笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">4</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #f26522;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/30/hello-world/" title="Hello World">Hello World</a><time datetime="2026-12-30T11:20:17.494Z" title="发表于 2026-12-30 19:20:17">2026-12-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/24/study3/" title="Linux(2)">Linux(2)</a><time datetime="2026-12-24T16:00:00.000Z" title="发表于 2026-12-25 00:00:00">2026-12-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/22/study2/" title="Linux(2)">Linux(2)</a><time datetime="2026-12-22T16:00:00.000Z" title="发表于 2026-12-23 00:00:00">2026-12-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/21/study1/" title="Linux与计算机基础(1)">Linux与计算机基础(1)</a><time datetime="2026-12-21T16:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Bxml928</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
